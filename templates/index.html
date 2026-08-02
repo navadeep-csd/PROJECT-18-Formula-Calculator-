@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Engineering Formula Calculator - JNTUK R23</title>
+    <link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Engineering Tools (JNTUK R23)</div>
+        <nav class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#matrix-section">Linear Algebra</a></li>
+                <li><a href="#physics-section">Physics</a></li>
+                <li><a href="#ai-section">AI Assistant</a></li>
+            </ul>
+            <button class="menu-btn" onclick="openConceptsModal()">Concepts Used</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card hero">
+            <h1>Engineering Subjects Formula Solver</h1>
+            <p>JNTUK R23 Integrated Problem Solver for Linear Algebra, Calculus, Physics & Computational Programming.</p>
+        </section>
+
+        <!-- AI Assistant Layer -->
+        <section id="ai-section" class="card">
+            <h2>AI Formula Assistant</h2>
+            <p>Describe your JNTUK R23 problem statement in natural text to get formula suggestions.</p>
+            <div class="form-group">
+                <input type="text" id="ai-input" placeholder="e.g., Calculate numerical aperture for optical fiber with core 1.52 and cladding 1.41">
+                <button onclick="getAISuggestion()">Analyze Problem</button>
+            </div>
+            <div id="ai-output" class="result-box hidden"></div>
+        </section>
+
+        <!-- Linear Algebra Section -->
+        <section id="matrix-section" class="card">
+            <h2>Linear Algebra Module</h2>
+            <div class="form-group">
+                <label for="matrix-size">Select Matrix Dimension:</label>
+                <select id="matrix-size" onchange="generateMatrixInputs()">
+                    <option value="2">2 x 2</option>
+                    <option value="3">3 x 3</option>
+                </select>
+            </div>
+
+            <div class="matrix-container">
+                <div class="matrix-box">
+                    <h4>Matrix A</h4>
+                    <div id="matrix-a-grid" class="grid-inputs"></div>
+                </div>
+                <div class="matrix-box">
+                    <h4>Matrix B</h4>
+                    <div id="matrix-b-grid" class="grid-inputs"></div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button onclick="computeMatrix('add')">Add (A + B)</button>
+                <button onclick="computeMatrix('subtract')">Subtract (A - B)</button>
+                <button onclick="computeMatrix('multiply')">Multiply (A × B)</button>
+                <button onclick="computeMatrix('determinant')">Determinant (det A)</button>
+            </div>
+            <div id="matrix-output" class="result-box hidden"></div>
+        </section>
+
+        <!-- Engineering Physics Section -->
+        <section id="physics-section" class="card">
+            <h2>Engineering Physics Module</h2>
+            <div class="form-group">
+                <label for="physics-formula">Select Formula:</label>
+                <select id="physics-formula" onchange="renderPhysicsFields()">
+                    <option value="velocity">Final Velocity (v = u + at)</option>
+                    <option value="kinetic_energy">Kinetic Energy (E_k = ½ mv²)</option>
+                    <option value="bragg">Bragg's Law (λ = 2d sinθ / n)</option>
+                    <option value="de_broglie">De Broglie Wavelength (λ = h / mv)</option>
+                    <option value="numerical_aperture">Fiber Optics: Numerical Aperture & Acceptance Angle</option>
+                    <option value="heisenberg">Quantum: Heisenberg Uncertainty Principle</option>
+                </select>
+            </div>
+
+            <div id="physics-fields" class="form-group"></div>
+            <button onclick="computePhysics()">Calculate Result</button>
+            <div id="physics-output" class="result-box hidden"></div>
+        </section>
+    </main>
+
+    <!-- Top Menu Requirements Modal -->
+    <div id="concepts-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2>🎓 Academic & Technical Overview</h2>
+                    <p class="modal-subtitle">JNTUK R23 Curriculum Integration</p>
+                </div>
+                <span class="close" onclick="closeConceptsModal()">&times;</span>
+            </div>
+
+            <div class="modal-body">
+                <!-- Math Section -->
+                <div class="concept-card math-border">
+                    <div class="card-title">
+                        <span class="concept-icon">🧮</span>
+                        <h3>1. Mathematics Concepts</h3>
+                    </div>
+                    <ul class="concept-list">
+                        <li>
+                            <span class="badge badge-math">Matrices & Rank</span>
+                            Matrix representations (2x2 & 3x3), Echelon form, Rank evaluation, and Linear Systems (AX = B).
+                        </li>
+                        <li>
+                            <span class="badge badge-math">Eigen Values</span>
+                            Characteristic equations |A - λI| = 0 and Cayley-Hamilton theorem.
+                        </li>
+                        <li>
+                            <span class="badge badge-math">Multivariable Calculus</span>
+                            Partial derivatives, Jacobians, and Maxima/Minima.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Physics Section -->
+                <div class="concept-card physics-border">
+                    <div class="card-title">
+                        <span class="concept-icon">⚛️</span>
+                        <h3>2. Engineering Physics Concepts</h3>
+                    </div>
+                    <ul class="concept-list">
+                        <li>
+                            <span class="badge badge-physics">Wave Optics</span>
+                            Thin film interference (Newton's Rings) and Bragg's Law.
+                        </li>
+                        <li>
+                            <span class="badge badge-physics">Quantum Mechanics</span>
+                            De Broglie matter waves and Heisenberg Uncertainty Principle.
+                        </li>
+                        <li>
+                            <span class="badge badge-physics">Fiber Optics</span>
+                            Numerical Aperture and Acceptance Angle calculations.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- CS / Coding Section -->
+                <div class="concept-card CS-border">
+                    <div class="card-title">
+                        <span class="concept-icon">💻</span>
+                        <h3>3. Computer Science Concepts</h3>
+                    </div>
+                    <ul class="concept-list">
+                        <li>
+                            <span class="badge badge-cs">Data Structures</span>
+                            Nested 2D Array / List representations for matrix transformations.
+                        </li>
+                        <li>
+                            <span class="badge badge-cs">AI / NLP Engine</span>
+                            Keyword intent extraction engine matching JNTUK syllabus.
+                        </li>
+                        <li>
+                            <span class="badge badge-cs">REST Architecture</span>
+                            Asynchronous JSON API microservices powered by Python Flask.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js?v=4"></script>
+    <script>
+        // Guaranteed immediate initialization for mobile browsers
+        window.addEventListener('load', function() {
+            if (typeof generateMatrixInputs === 'function') generateMatrixInputs();
+            if (typeof renderPhysicsFields === 'function') renderPhysicsFields();
+        });
+    </script>
+</body>
+</html>
